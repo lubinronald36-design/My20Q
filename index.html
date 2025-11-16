@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .correct {
+      color: green;
+    }
+    .incorrect {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <h1>Quiz</h1>
+  <div id="quiz-container"></div>
+  <footer style="text-align: center; margin-top: 20px;">
+    <p>Prepared by Teacher Ronald</p>
+  </footer>
+
+  <script>
+    const questions = [
+      { question: "What does CPU stand for?", options: ["Central Power Unit", "Central Processing Unit", "Computer Processing Unit", "Central Performance Unit"], correctAnswer: "Central Processing Unit" },
+      { question: "What is the primary function of RAM?", options: ["Storage", "Processing", "Input/Output", "Memory"], correctAnswer: "Memory" },
+      { question: "What is the brain of the computer?", options: ["CPU", "RAM", "Motherboard", "Power Supply"], correctAnswer: "CPU" },
+      { question: "Which of the following is an example of an operating system?", options: ["Microsoft Word", "Google Chrome", "Windows 10", "iTunes"], correctAnswer: "Windows 10" },
+      { question: "What does GPU stand for?", options: ["Graphics Processing Unit", "General Purpose Unit", "Gigabyte Processor Unit", "Gaming Processor Unit"], correctAnswer: "Graphics Processing Unit" },
+      { question: "What is the purpose of a firewall?", options: ["To protect against viruses", "To protect against hackers", "To protect against spam", "To protect against malware"], correctAnswer: "To protect against hackers" },
+      { question: "What is the difference between a virus and malware?", options: ["A virus is a type of malware", "Malware is a type of virus", "A virus is more harmful than malware", "Malware is more harmful than a virus"], correctAnswer: "A virus is a type of malware" },
+      { question: "What is the purpose of a router?", options: ["To connect devices to a network", "To protect against viruses", "To increase internet speed", "To block unwanted emails"], correctAnswer: "To connect devices to a network" },
+      { question: "What is the difference between HTTP and HTTPS?", options: ["HTTP is secure, HTTPS is not", "HTTPS is secure, HTTP is not", "HTTP is faster than HTTPS", "HTTPS is slower than HTTP"], correctAnswer: "HTTPS is secure, HTTP is not" },
+      { question: "What is the purpose of an IP address?", options: ["To identify a device on a network", "To protect against hackers", "To increase internet speed", "To block unwanted emails"], correctAnswer: "To identify a device on a network" },
+      { question: "What is the difference between a hub and a switch?", options: ["A hub is faster than a switch", "A switch is faster than a hub", "A hub is more secure than a switch", "A switch is more secure than a hub"], correctAnswer: "A switch is faster than a hub" },
+      { question: "What is the purpose of a DNS server?", options: ["To translate domain names to IP addresses", "To protect against viruses", "To increase internet speed", "To block unwanted emails"], correctAnswer: "To translate domain names to IP addresses" },
+      { question: "What is the difference between a local area network (LAN) and a wide area network (WAN)?", options: ["A LAN is larger than a WAN", "A WAN is larger than a LAN", "A LAN is faster than a WAN", "A WAN is faster than a LAN"], correctAnswer: "A WAN is larger than a LAN" },
+      { question: "What is the purpose of a VPN?", options: ["To protect against hackers", "To increase internet speed", "To block unwanted emails", "To access a private network securely"], correctAnswer: "To access a private network securely" },
+      { question: "What is phishing?", options: ["A type of malware", "A type of virus", "A type of social engineering attack", "A type of firewall"], correctAnswer: "A type of social engineering attack" }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+    let currentQuestion = 0;
+    let score = 0;
+
+    function generateQuiz() {
+      const currentQuestionData = questions[currentQuestion];
+      const questionElement = document.createElement('div');
+      questionElement.classList.add('question');
+
+      const questionText = document.createElement('p');
+      questionText.textContent = currentQuestionData.question;
+      questionElement.appendChild(questionText);
+
+      const options = currentQuestionData.options.map((option, index) => {
+        const optionElement = document.createElement('button');
+        optionElement.textContent = option;
+        optionElement.onclick = checkAnswer;
+        return optionElement;
+      });
+
+      options.forEach(option => questionElement.appendChild(option));
+      quizContainer.appendChild(questionElement);
+    }
+
+    function checkAnswer(event) {
+      const selectedAnswer = event.target.textContent;
+      const correctAnswer = questions[currentQuestion].correctAnswer;
+      const questionElement = quizContainer.children[0];
+
+      if (selectedAnswer === correctAnswer) {
+        score++;
+        questionElement.classList.add('correct');
+      } else {
+        questionElement.classList.add('incorrect');
+      }
+
+      setTimeout(() => {
+        currentQuestion++;
+        if (currentQuestion >= questions.length) {
+          displayResult();
+        } else {
+          quizContainer.innerHTML = '';
+          generateQuiz();
+        }
+      }, 1000);
+    }
+
+    function displayResult() {
+      quizContainer.innerHTML = '';
+      const resultElement = document.createElement('p');
+      resultElement.textContent = `You scored ${score} out of ${questions.length}`;
+      quizContainer.appendChild(resultElement);
+    }
+
+    generateQuiz();
+  </script>
+</body>
+</html>
+
+ 
